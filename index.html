@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Petualangan Juara PJOK - Kelas 6 SD Semester 2</title>
+<meta name="description" content="Game edukasi petualangan PJOK kelas 6 SD semester 2 dengan 25 soal, siap deploy di Vercel.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="screen-start" class="screen active">
+    <div class="clouds"></div>
+    <div class="start-card">
+      <h1>🏆 Petualangan Juara PJOK</h1>
+      <p class="subtitle">Kelas 6 SD &bull; Semester 2</p>
+      <p class="desc">Jelajahi <b>Pulau Sehat</b> melewati 25 pos tantangan seputar olahraga, kebugaran, dan kesehatan. Jawab semua pertanyaan dengan benar untuk menjadi Juara Sejati!</p>
+      <div class="start-info">
+        <div class="info-box">📋 25 Soal</div>
+        <div class="info-box">⏱️ 20 detik/soal</div>
+        <div class="info-box">❤️ 5 Semangat</div>
+      </div>
+      <input type="text" id="player-name" placeholder="Masukkan nama kamu..." maxlength="20">
+      <button id="btn-start" class="btn-primary">Mulai Petualangan 🚀</button>
+      <p class="best-score" id="best-score-display"></p>
+    </div>
+  </section>
+
+  <section id="screen-game" class="screen">
+    <header class="game-hud">
+      <div class="hud-item" id="hud-player">🧑‍🎓 -</div>
+      <div class="hud-item" id="hud-score">⭐ Skor: 0</div>
+      <div class="hud-item" id="hud-lives"></div>
+      <div class="hud-item" id="hud-progress-text">0 / 25</div>
+    </header>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+    <div class="map-wrapper" id="map-wrapper">
+      <div class="map-path" id="map-path"></div>
+    </div>
+    <p class="hint">👉 Ketuk pos yang menyala untuk menjawab tantangan berikutnya</p>
+  </section>
+
+  <div id="modal-question" class="modal hidden">
+    <div class="modal-card">
+      <div class="question-header">
+        <span id="q-topic" class="q-topic"></span>
+        <span id="q-timer" class="q-timer">⏱ 20</span>
+      </div>
+      <h2 id="q-number"></h2>
+      <p id="q-text" class="q-text"></p>
+      <div id="q-options" class="q-options"></div>
+      <div id="q-feedback" class="q-feedback hidden"></div>
+      <button id="btn-next" class="btn-primary hidden">Lanjut ➜</button>
+    </div>
+  </div>
+
+  <section id="screen-result" class="screen">
+    <div class="start-card">
+      <h1 id="result-badge">🏅</h1>
+      <h2 id="result-title">Hasil Petualangan</h2>
+      <p id="result-summary"></p>
+      <div class="result-stats" id="result-stats"></div>
+      <button id="btn-review" class="btn-secondary">Lihat Pembahasan 📖</button>
+      <button id="btn-restart" class="btn-primary">Main Lagi 🔄</button>
+      <div id="review-list" class="review-list hidden"></div>
+    </div>
+  </section>
+
+</div>
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
